@@ -1,0 +1,1706 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>當代美學｜網站視覺樣式測試板 V0.1</title>
+<style>
+body {
+    margin: 0;
+}
+</style>
+<!-- ==========================================
+當代美學｜網站視覺樣式測試板 V0.1
+編號：STYLE-GUIDE-001
+
+用途：
+1. 品牌色彩測試
+2. 標準文字層級測試
+3. 字重與行高測試
+4. 裝飾線、圓角及陰影測試
+5. 區塊間距測試
+6. 實際樣式組合測試
+
+本版本僅供視覺確認，尚未正式定案。
+========================================== -->
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&amp;family=Noto+Serif+TC:wght@400;700;900&amp;display=swap"
+  rel="stylesheet"
+/>
+
+<style type="text/css">
+
+/* ==========================================
+01. 集中管理：品牌視覺參數
+========================================== */
+
+.md-styleguide-001 {
+
+  /* ===== 品牌色彩 ===== */
+
+  --md-purple: #722579;
+  --md-black: #111111;
+  --md-pure-black: #000000;
+  --md-gray: #777777;
+  --md-caption: #666666;
+  --md-white: #ffffff;
+  --md-light-purple: #fff5ff;
+
+
+  /* ===== 標準字體 ===== */
+
+  --md-serif:
+    "Noto Serif TC",
+    "Microsoft JhengHei",
+    serif;
+
+  --md-sans:
+    "Noto Sans TC",
+    "Microsoft JhengHei",
+    sans-serif;
+
+
+  /* ===== T01：區塊主標題 ===== */
+
+  --t01-size: clamp(38px, 4.2vw, 72px);
+  --t01-weight: 700;
+  --t01-height: 1.2;
+  --t01-spacing: 2px;
+
+
+  /* ===== T02：區塊次標題 ===== */
+
+  --t02-size: clamp(28px, 3vw, 40px);
+  --t02-weight: 700;
+  --t02-height: 1.4;
+  --t02-spacing: 1px;
+
+
+  /* ===== T03：內容副標題 ===== */
+
+  --t03-size: 28px;
+  --t03-weight: 700;
+  --t03-height: 1.4;
+  --t03-spacing: 1px;
+
+
+  /* ===== T04：小標題 ===== */
+
+  --t04-size: 20px;
+  --t04-weight: 700;
+  --t04-height: 1.5;
+  --t04-spacing: 0.5px;
+
+
+  /* ===== T05：一般說明文字 ===== */
+
+  --t05-size: 16px;
+  --t05-weight: 400;
+  --t05-height: 1.6;
+  --t05-spacing: 0.5px;
+
+
+  /* ===== T06：質感型說明文字 ===== */
+
+  --t06-size: 18px;
+  --t06-weight: 300;
+  --t06-height: 1.6;
+  --t06-spacing: 0.5px;
+
+
+  /* ===== T07：圖片說明 ===== */
+
+  --t07-size: 14px;
+  --t07-weight: 400;
+  --t07-height: 1.5;
+  --t07-spacing: 0.5px;
+
+
+  /* ===== T08：備註說明 ===== */
+
+  --t08-size: 12px;
+  --t08-weight: 400;
+  --t08-height: 1.6;
+  --t08-spacing: 0px;
+
+
+  /* ===== T09：特殊重點標題 ===== */
+
+  --t09-size: clamp(20px, 1.8vw, 32px);
+  --t09-weight: 900;
+  --t09-height: 1.5;
+  --t09-spacing: 0px;
+
+
+  /* ===== T10：大型數字 ===== */
+
+  --t10-size: clamp(60px, 8vw, 110px);
+  --t10-weight: 700;
+  --t10-height: 1;
+
+
+  /* ===== 裝飾線 ===== */
+
+  --line-width: 125px;
+  --line-height: 4px;
+
+
+  /* ===== 陰影 ===== */
+
+  --shadow-light:
+    0 2px 10px rgba(0, 0, 0, 0.12);
+
+  --shadow-standard:
+    0 8px 24px rgba(0, 0, 0, 0.16);
+
+
+  /* ===== 圓角 ===== */
+
+  --radius-square: 0px;
+  --radius-soft: 10px;
+
+
+  /* ===== 區塊間距 ===== */
+
+  --section-padding: 65px;
+  --section-side-padding: 24px;
+  --content-gap: 30px;
+
+
+  /* ===== 測試板整體設定 ===== */
+
+  width: 100%;
+  padding:
+    var(--section-padding)
+    var(--section-side-padding);
+
+  background-color: var(--md-white);
+  font-family: var(--md-sans);
+  color: var(--md-black);
+  box-sizing: border-box;
+}
+
+.md-styleguide-001 *,
+.md-styleguide-001 *::before,
+.md-styleguide-001 *::after {
+  box-sizing: border-box;
+}
+
+.md-styleguide-001 .md-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+02. 標準文字樣式
+========================================== */
+
+/* T01：區塊主標題 */
+
+.md-styleguide-001 .md-t01 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-purple);
+  font-family: var(--md-serif);
+  font-size: var(--t01-size);
+  font-weight: var(--t01-weight);
+  line-height: var(--t01-height);
+  letter-spacing: var(--t01-spacing);
+}
+
+
+/* T02：區塊次標題 */
+
+.md-styleguide-001 .md-t02 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-purple);
+  font-family: var(--md-serif);
+  font-size: var(--t02-size);
+  font-weight: var(--t02-weight);
+  line-height: var(--t02-height);
+  letter-spacing: var(--t02-spacing);
+}
+
+
+/* T03：內容副標題 */
+
+.md-styleguide-001 .md-t03 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-black);
+  font-family: var(--md-sans);
+  font-size: var(--t03-size);
+  font-weight: var(--t03-weight);
+  line-height: var(--t03-height);
+  letter-spacing: var(--t03-spacing);
+}
+
+
+/* T04：小標題 */
+
+.md-styleguide-001 .md-t04 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-black);
+  font-family: var(--md-sans);
+  font-size: var(--t04-size);
+  font-weight: var(--t04-weight);
+  line-height: var(--t04-height);
+  letter-spacing: var(--t04-spacing);
+}
+
+
+/* T05：一般說明文字 */
+
+.md-styleguide-001 .md-t05 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-gray);
+  font-family: var(--md-sans);
+  font-size: var(--t05-size);
+  font-weight: var(--t05-weight);
+  line-height: var(--t05-height);
+  letter-spacing: var(--t05-spacing);
+}
+
+
+/* T06：質感型說明文字 */
+
+.md-styleguide-001 .md-t06 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-pure-black);
+  font-family: var(--md-sans);
+  font-size: var(--t06-size);
+  font-weight: var(--t06-weight);
+  line-height: var(--t06-height);
+  letter-spacing: var(--t06-spacing);
+}
+
+
+/* T07：圖片說明文字 */
+
+.md-styleguide-001 .md-t07 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-caption);
+  font-family: var(--md-sans);
+  font-size: var(--t07-size);
+  font-weight: var(--t07-weight);
+  line-height: var(--t07-height);
+  letter-spacing: var(--t07-spacing);
+}
+
+
+/* T08：備註、補充說明 */
+
+.md-styleguide-001 .md-t08 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-gray);
+  font-family: var(--md-sans);
+  font-size: var(--t08-size);
+  font-weight: var(--t08-weight);
+  line-height: var(--t08-height);
+  letter-spacing: var(--t08-spacing);
+}
+
+
+/* T09：特殊重點標題 */
+
+.md-styleguide-001 .md-t09 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-purple);
+  font-family: var(--md-serif);
+  font-size: var(--t09-size);
+  font-weight: var(--t09-weight);
+  line-height: var(--t09-height);
+  letter-spacing: var(--t09-spacing);
+}
+
+
+/* T10：大型數字 */
+
+.md-styleguide-001 .md-t10 {
+  margin: 0;
+  padding: 0;
+  color: var(--md-purple);
+  font-family: var(--md-serif);
+  font-size: var(--t10-size);
+  font-weight: var(--t10-weight);
+  line-height: var(--t10-height);
+}
+
+
+/* 品牌紫色重點文字 */
+
+.md-styleguide-001 .md-highlight {
+  color: var(--md-purple);
+}
+
+
+/* ==========================================
+03. 測試板專用排版
+非正式網站樣式
+========================================== */
+
+.md-styleguide-001 .md-guide-header {
+  text-align: center;
+  padding: 20px 0 60px;
+}
+
+.md-styleguide-001 .md-guide-en {
+  margin: 0 0 20px;
+  color: #999999;
+  font-family: var(--md-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.md-styleguide-001 .md-guide-version {
+  margin: 25px 0 0;
+  color: #999999;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.md-styleguide-001 .md-test-section {
+  padding: 45px 0;
+  border-top: 1px solid #dddddd;
+}
+
+.md-styleguide-001 .md-section-label {
+  margin: 0 0 30px;
+  color: #999999;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 2px;
+}
+
+.md-styleguide-001 .md-test-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #722579;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.md-styleguide-001 .md-test-info {
+  display: block;
+  margin: 8px 0 0;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+04. 色彩測試
+========================================== */
+
+.md-styleguide-001 .md-color-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.md-styleguide-001 .md-color-item {
+  min-width: 0;
+}
+
+.md-styleguide-001 .md-color-swatch {
+  width: 100%;
+  height: 110px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.md-styleguide-001 .md-color-name {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.md-styleguide-001 .md-color-code {
+  margin: 0;
+  color: #777777;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+05. 文字層級測試
+========================================== */
+
+.md-styleguide-001 .md-type-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 30px;
+  padding: 32px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.md-styleguide-001 .md-type-row:last-child {
+  border-bottom: 0;
+}
+
+.md-styleguide-001 .md-type-preview {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+
+/* ==========================================
+06. 字重與行高測試
+========================================== */
+
+.md-styleguide-001 .md-weight-grid,
+.md-styleguide-001 .md-leading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.md-styleguide-001 .md-weight-item,
+.md-styleguide-001 .md-leading-item {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #eeeeee;
+}
+
+.md-styleguide-001 .md-weight-sample {
+  margin: 20px 0 0;
+  color: var(--md-black);
+  font-family: var(--md-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+.md-styleguide-001 .md-leading-sample {
+  margin: 20px 0 0;
+  color: var(--md-gray);
+  font-family: var(--md-sans);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================
+07. 裝飾線、圓角及陰影
+========================================== */
+
+.md-styleguide-001 .md-element-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.md-styleguide-001 .md-element-item {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #eeeeee;
+}
+
+.md-styleguide-001 .md-element-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  padding: 15px;
+}
+
+
+/* L01：標準裝飾線 */
+
+.md-styleguide-001 .md-l01 {
+  width: var(--line-width);
+  height: var(--line-height);
+  background-color: var(--md-purple);
+}
+
+
+/* L02：細分隔線 */
+
+.md-styleguide-001 .md-l02 {
+  width: var(--line-width);
+  height: 1px;
+  background-color: var(--md-purple);
+}
+
+.md-styleguide-001 .md-shape-sample {
+  width: 100%;
+  max-width: 190px;
+  height: 100px;
+  background-color: #f5f1f6;
+}
+
+
+/* S01：輕量陰影 */
+
+.md-styleguide-001 .md-s01 {
+  box-shadow: var(--shadow-light);
+}
+
+
+/* S02：標準陰影 */
+
+.md-styleguide-001 .md-s02 {
+  box-shadow: var(--shadow-standard);
+}
+
+
+/* R01：直角 */
+
+.md-styleguide-001 .md-r01 {
+  border-radius: var(--radius-square);
+}
+
+
+/* R02：微圓角 */
+
+.md-styleguide-001 .md-r02 {
+  border-radius: var(--radius-soft);
+}
+
+
+/* ==========================================
+08. 區塊間距測試
+========================================== */
+
+.md-styleguide-001 .md-spacing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.md-styleguide-001 .md-spacing-item {
+  padding: 20px;
+  border: 1px solid #eeeeee;
+}
+
+.md-styleguide-001 .md-spacing-preview {
+  margin-top: 20px;
+}
+
+.md-styleguide-001 .md-spacing-bar {
+  width: 100%;
+  height: 14px;
+  background-color: #722579;
+}
+
+.md-styleguide-001 .md-spacing-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff5ff;
+  color: #722579;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* ==========================================
+09. 實際組合測試
+========================================== */
+
+.md-styleguide-001 .md-application-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.md-styleguide-001 .md-application {
+  min-width: 0;
+  padding: 45px 35px;
+}
+
+.md-styleguide-001 .md-b01 {
+  background-color: var(--md-white);
+  border: 1px solid #eeeeee;
+}
+
+.md-styleguide-001 .md-b02 {
+  background-color: var(--md-light-purple);
+}
+
+.md-styleguide-001 .md-application .md-l01 {
+  margin: 25px 0 30px;
+}
+
+.md-styleguide-001 .md-application .md-t03 {
+  margin-bottom: 20px;
+}
+
+.md-styleguide-001 .md-application .md-t05,
+.md-styleguide-001 .md-application .md-t06 {
+  margin-bottom: 25px;
+}
+
+.md-styleguide-001 .md-number-combination {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.md-styleguide-001 .md-standard-combination {
+  margin-top: 40px;
+  padding:
+    var(--section-padding)
+    var(--section-side-padding);
+  text-align: center;
+  background-color: #fff5ff;
+}
+
+.md-styleguide-001 .md-standard-combination .md-t01 {
+  margin-bottom: 30px;
+}
+
+.md-styleguide-001 .md-standard-combination .md-l01 {
+  margin: 0 auto 30px;
+}
+
+.md-styleguide-001 .md-standard-combination .md-t03 {
+  margin-bottom: 20px;
+}
+
+.md-styleguide-001 .md-standard-combination .md-t05 {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+10. 平板版標準
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .md-styleguide-001 {
+
+    --section-padding: 50px;
+    --section-side-padding: 20px;
+    --content-gap: 24px;
+
+    --t01-size: 42px;
+    --t02-size: 30px;
+    --t03-size: 24px;
+    --t04-size: 18px;
+    --t05-size: 16px;
+    --t06-size: 18px;
+    --t09-size: clamp(16px, 1.9vw, 22px);
+    --t10-size: 80px;
+
+  }
+
+  .md-styleguide-001 .md-color-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md-styleguide-001 .md-type-row {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .md-styleguide-001 .md-weight-item,
+  .md-styleguide-001 .md-leading-item,
+  .md-styleguide-001 .md-element-item {
+    padding: 18px;
+  }
+
+  .md-styleguide-001 .md-application {
+    padding: 35px 25px;
+  }
+
+}
+
+
+/* ==========================================
+11. 手機版標準
+========================================== */
+
+@media (max-width: 767px) {
+
+  .md-styleguide-001 {
+
+    --section-padding: 40px;
+    --section-side-padding: 16px;
+    --content-gap: 20px;
+
+    --t01-size: clamp(28px, 7.5vw, 42px);
+    --t01-height: 1.3;
+    --t01-spacing: 1px;
+
+    --t02-size: 26px;
+    --t02-spacing: 0.5px;
+
+    --t03-size: 22px;
+    --t03-spacing: 0px;
+
+    --t04-size: 18px;
+
+    --t05-size: 16px;
+    --t05-height: 1.7;
+    --t05-spacing: 0px;
+
+    --t06-size: 16px;
+    --t06-height: 1.7;
+    --t06-spacing: 0px;
+
+    --t07-size: 13px;
+    --t07-spacing: 0px;
+
+    --t08-size: 12px;
+
+    --t09-size: clamp(17px, 4.5vw, 24px);
+
+    --t10-size: 65px;
+
+    --line-width: 85px;
+    --line-height: 3px;
+
+    --radius-soft: 8px;
+
+  }
+
+  .md-styleguide-001 .md-guide-header {
+    padding: 10px 0 35px;
+  }
+
+  .md-styleguide-001 .md-guide-en {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .md-styleguide-001 .md-test-section {
+    padding: 30px 0;
+  }
+
+  .md-styleguide-001 .md-section-label {
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .md-styleguide-001 .md-color-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .md-styleguide-001 .md-color-swatch {
+    height: 80px;
+  }
+
+  .md-styleguide-001 .md-type-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 25px 0;
+  }
+
+  .md-styleguide-001 .md-weight-grid,
+  .md-styleguide-001 .md-leading-grid,
+  .md-styleguide-001 .md-spacing-grid,
+  .md-styleguide-001 .md-application-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .md-styleguide-001 .md-element-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .md-styleguide-001 .md-element-item {
+    padding: 15px;
+  }
+
+  .md-styleguide-001 .md-application {
+    padding: 30px 20px;
+  }
+
+  .md-styleguide-001 .md-application .md-l01 {
+    margin: 20px 0;
+  }
+
+  .md-styleguide-001 .md-standard-combination {
+    margin-top: 25px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .md-styleguide-001 {
+    --t01-size: 26px;
+    --t02-size: 24px;
+    --t09-size: 16px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- ==========================================
+HTML 主體
+========================================== -->
+
+<section class="md-styleguide-001" id="md-styleguide-001">
+
+<div class="md-container">
+
+
+  <!-- ===== 測試板標題 ===== -->
+
+  <div class="md-guide-header">
+
+    <p class="md-guide-en">
+      MODERN DIGITAL · DESIGN SYSTEM
+    </p>
+
+    <h2 class="md-t01">
+      網站視覺樣式測試板
+    </h2>
+
+    <p class="md-guide-version">
+      STYLE GUIDE V0.1
+    </p>
+
+  </div>
+
+
+  <!-- ======================================
+  01. 品牌色彩
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      01 / COLOR PALETTE｜品牌色彩
+    </p>
+
+    <div class="md-color-grid">
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#722579;"></div>
+        <p class="md-color-name">品牌主色</p>
+        <p class="md-color-code">#722579</p>
+      </div>
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#111111;"></div>
+        <p class="md-color-name">標題黑</p>
+        <p class="md-color-code">#111111</p>
+      </div>
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#777777;"></div>
+        <p class="md-color-name">內文灰</p>
+        <p class="md-color-code">#777777</p>
+      </div>
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#000000;"></div>
+        <p class="md-color-name">純黑</p>
+        <p class="md-color-code">#000000</p>
+      </div>
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#fff5ff;"></div>
+        <p class="md-color-name">淡紫背景</p>
+        <p class="md-color-code">#FFF5FF</p>
+      </div>
+
+      <div class="md-color-item">
+        <div class="md-color-swatch"
+          style="background:#ffffff;"></div>
+        <p class="md-color-name">純白背景</p>
+        <p class="md-color-code">#FFFFFF</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================
+  02. 標準文字層級
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      02 / TYPOGRAPHY｜標準文字層級
+    </p>
+
+
+    <!-- T01 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T01｜區塊主標題
+        </span>
+
+        <span class="md-test-info">
+          Noto Serif TC<br />
+          700 / Bold<br />
+          clamp(38px, 4.2vw, 72px)<br />
+          Line-height 1.2<br />
+          Letter-spacing 2px<br />
+          #722579
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <h2 class="md-t01">
+          自然美感・專業成就
+        </h2>
+      </div>
+
+    </div>
+
+
+    <!-- T02 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T02｜區塊次標題
+        </span>
+
+        <span class="md-test-info">
+          Noto Serif TC<br />
+          700 / Bold<br />
+          clamp(28px, 3vw, 40px)<br />
+          Line-height 1.4<br />
+          Letter-spacing 1px<br />
+          #722579
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <h3 class="md-t02">
+          數位牙齒美學設計
+        </h3>
+      </div>
+
+    </div>
+
+
+    <!-- T03 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T03｜內容副標題
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          700 / Bold<br />
+          28px<br />
+          Line-height 1.4<br />
+          Letter-spacing 1px<br />
+          #111111
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <h3 class="md-t03">
+          從專業評估開始，<br />
+          探索適合自己的美學方向。
+        </h3>
+      </div>
+
+    </div>
+
+
+    <!-- T04 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T04｜小標題
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          700 / Bold<br />
+          20px<br />
+          Line-height 1.5<br />
+          Letter-spacing 0.5px<br />
+          #111111
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <h4 class="md-t04">
+          數位掃描與美學評估
+        </h4>
+      </div>
+
+    </div>
+
+
+    <!-- T05 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T05｜一般說明文字
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          400 / Regular<br />
+          16px<br />
+          Line-height 1.6<br />
+          Letter-spacing 0.5px<br />
+          #777777
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <p class="md-t05">
+          每個人的牙齒條件與美學需求不同，
+          透過數位影像、專業評估與充分溝通，
+          了解適合自己的牙齒美學規劃方向。
+          實際療程內容仍須由醫師依個人狀況評估。
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- T06 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T06｜質感型說明文字
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          300 / Light<br />
+          18px<br />
+          Line-height 1.6<br />
+          Letter-spacing 0.5px<br />
+          #000000
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <p class="md-t06">
+          每個人的牙齒條件與美學需求不同，
+          透過數位影像、專業評估與充分溝通，
+          了解適合自己的牙齒美學規劃方向。
+          實際療程內容仍須由醫師依個人狀況評估。
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- T07 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T07｜圖片說明文字
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          400 / Regular<br />
+          14px<br />
+          Line-height 1.5<br />
+          Letter-spacing 0.5px<br />
+          #666666
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <p class="md-t07">
+          數位微笑設計與牙齒美學影像分析
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- T08 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T08｜備註、補充說明
+        </span>
+
+        <span class="md-test-info">
+          Noto Sans TC<br />
+          400 / Regular<br />
+          12px<br />
+          Line-height 1.6<br />
+          Letter-spacing 0px<br />
+          #777777
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <p class="md-t08">
+          ※ 模擬影像僅供溝通參考，
+          實際療程及結果須由醫師依個人狀況評估。
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- T09 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T09｜特殊重點標題
+        </span>
+
+        <span class="md-test-info">
+          Noto Serif TC<br />
+          900 / Black<br />
+          clamp(20px, 1.8vw, 32px)<br />
+          Line-height 1.5<br />
+          Letter-spacing 0px<br />
+          #722579
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+        <h3 class="md-t09">
+          10th Smile Anniversary｜10在彿心
+        </h3>
+      </div>
+
+    </div>
+
+
+    <!-- T10 -->
+
+    <div class="md-type-row">
+
+      <div>
+        <span class="md-test-label">
+          T10｜大型數字
+        </span>
+
+        <span class="md-test-info">
+          Noto Serif TC<br />
+          700 / Bold<br />
+          clamp(60px, 8vw, 110px)<br />
+          Line-height 1<br />
+          #722579
+        </span>
+      </div>
+
+      <div class="md-type-preview">
+
+        <div class="md-number-combination">
+          <span class="md-t10">30</span>
+          <span class="md-t02">年</span>
+          <span class="md-t10">40</span>
+          <span class="md-t02">位</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================
+  03. 字重與行高比較
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      03 / FONT WEIGHT &amp; LINE HEIGHT｜字重與行高
+    </p>
+
+    <div class="md-weight-grid">
+
+      <div class="md-weight-item">
+
+        <span class="md-test-label">
+          Light 300
+        </span>
+
+        <p class="md-weight-sample"
+          style="font-weight:300;">
+          結合數位科技與專業評估，
+          細緻規劃適合自己的牙齒美學方向。
+        </p>
+
+      </div>
+
+      <div class="md-weight-item">
+
+        <span class="md-test-label">
+          Regular 400
+        </span>
+
+        <p class="md-weight-sample"
+          style="font-weight:400;">
+          結合數位科技與專業評估，
+          細緻規劃適合自己的牙齒美學方向。
+        </p>
+
+      </div>
+
+      <div class="md-weight-item">
+
+        <span class="md-test-label">
+          Bold 700
+        </span>
+
+        <p class="md-weight-sample"
+          style="font-weight:700;">
+          結合數位科技與專業評估，
+          細緻規劃適合自己的牙齒美學方向。
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- 行高比較 -->
+
+    <div class="md-leading-grid"
+      style="margin-top:24px;">
+
+      <div class="md-leading-item">
+
+        <span class="md-test-label">
+          Line-height 1.2
+        </span>
+
+        <p class="md-leading-sample"
+          style="line-height:1.2;">
+          每個人的牙齒條件與期待不同，
+          從專業評估開始，
+          透過充分溝通與數位影像，
+          探索適合自己的美學方向。
+        </p>
+
+      </div>
+
+      <div class="md-leading-item">
+
+        <span class="md-test-label">
+          Line-height 1.4
+        </span>
+
+        <p class="md-leading-sample"
+          style="line-height:1.4;">
+          每個人的牙齒條件與期待不同，
+          從專業評估開始，
+          透過充分溝通與數位影像，
+          探索適合自己的美學方向。
+        </p>
+
+      </div>
+
+      <div class="md-leading-item">
+
+        <span class="md-test-label">
+          Line-height 1.6
+        </span>
+
+        <p class="md-leading-sample"
+          style="line-height:1.6;">
+          每個人的牙齒條件與期待不同，
+          從專業評估開始，
+          透過充分溝通與數位影像，
+          探索適合自己的美學方向。
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================
+  04. 裝飾元素
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      04 / VISUAL ELEMENTS｜裝飾元素
+    </p>
+
+    <div class="md-element-grid">
+
+
+      <!-- L01 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          L01｜標準裝飾線
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-l01">&nbsp;</div>
+        </div>
+
+        <span class="md-test-info">
+          125 × 4px<br />
+          手機：85 × 3px<br />
+          #722579
+        </span>
+
+      </div>
+
+
+      <!-- L02 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          L02｜細分隔線
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-l02">&nbsp;</div>
+        </div>
+
+        <span class="md-test-info">
+          1px<br />
+          #722579
+        </span>
+
+      </div>
+
+
+      <!-- S01 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          S01｜輕量陰影
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-shape-sample md-s01"></div>
+        </div>
+
+        <span class="md-test-info">
+          0 2px 10px<br />
+          rgba(0,0,0,0.12)
+        </span>
+
+      </div>
+
+
+      <!-- S02 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          S02｜標準陰影
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-shape-sample md-s02"></div>
+        </div>
+
+        <span class="md-test-info">
+          0 8px 24px<br />
+          rgba(0,0,0,0.16)
+        </span>
+
+      </div>
+
+
+      <!-- R01 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          R01｜直角
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-shape-sample md-r01"></div>
+        </div>
+
+        <span class="md-test-info">
+          Border-radius: 0px
+        </span>
+
+      </div>
+
+
+      <!-- R02 -->
+
+      <div class="md-element-item">
+
+        <span class="md-test-label">
+          R02｜微圓角
+        </span>
+
+        <div class="md-element-preview">
+          <div class="md-shape-sample md-r02"></div>
+        </div>
+
+        <span class="md-test-info">
+          Border-radius: 10px<br />
+          手機：8px
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================
+  05. 區塊間距
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      05 / SPACING｜區塊間距
+    </p>
+
+    <div class="md-spacing-grid">
+
+      <div class="md-spacing-item">
+
+        <span class="md-test-label">
+          桌面版標準間距
+        </span>
+
+        <div class="md-spacing-preview">
+
+          <div class="md-spacing-bar"></div>
+
+          <div class="md-spacing-space"
+            style="height:65px;">
+            65px
+          </div>
+
+          <div class="md-spacing-bar"></div>
+
+        </div>
+
+      </div>
+
+      <div class="md-spacing-item">
+
+        <span class="md-test-label">
+          平板版標準間距
+        </span>
+
+        <div class="md-spacing-preview">
+
+          <div class="md-spacing-bar"></div>
+
+          <div class="md-spacing-space"
+            style="height:50px;">
+            50px
+          </div>
+
+          <div class="md-spacing-bar"></div>
+
+        </div>
+
+      </div>
+
+      <div class="md-spacing-item">
+
+        <span class="md-test-label">
+          手機版標準間距
+        </span>
+
+        <div class="md-spacing-preview">
+
+          <div class="md-spacing-bar"></div>
+
+          <div class="md-spacing-space"
+            style="height:40px;">
+            40px
+          </div>
+
+          <div class="md-spacing-bar"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ======================================
+  06. 實際組合測試
+  ====================================== -->
+
+  <div class="md-test-section">
+
+    <p class="md-section-label">
+      06 / APPLICATION｜實際組合測試
+    </p>
+
+    <div class="md-application-grid">
+
+
+      <!-- 組合 A -->
+
+      <div class="md-application md-b01">
+
+        <span class="md-test-label">
+          組合 A｜一般資訊型
+        </span>
+
+        <h3 class="md-t02">
+          數位美學設計
+        </h3>
+
+        <div class="md-l01">&nbsp;</div>
+
+        <h4 class="md-t03">
+          從理解需求開始
+        </h4>
+
+        <p class="md-t05">
+          每個人的牙齒條件與期待不同，
+          透過專業評估與充分溝通，
+          了解適合自己的牙齒美學規劃方向。
+        </p>
+
+        <p class="md-t08">
+          ※ 實際療程須由醫師依個人狀況評估。
+        </p>
+
+        <span class="md-test-info">
+          T02 + L01 + T03 + T05 + T08 + B01
+        </span>
+
+      </div>
+
+
+      <!-- 組合 B -->
+
+      <div class="md-application md-b02">
+
+        <span class="md-test-label">
+          組合 B｜品牌質感型
+        </span>
+
+        <h3 class="md-t02">
+          數位美學設計
+        </h3>
+
+        <div class="md-l01">&nbsp;</div>
+
+        <h4 class="md-t03">
+          從理解需求開始
+        </h4>
+
+        <p class="md-t06">
+          每個人的牙齒條件與期待不同，
+          透過專業評估與充分溝通，
+          了解適合自己的牙齒美學規劃方向。
+        </p>
+
+        <p class="md-t08">
+          ※ 實際療程須由醫師依個人狀況評估。
+        </p>
+
+        <span class="md-test-info">
+          T02 + L01 + T03 + T06 + T08 + B02
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- 完整主標題組合 -->
+
+    <div class="md-standard-combination">
+
+      <h2 class="md-t01">
+        自然美感・專業成就
+      </h2>
+
+      <div class="md-l01">&nbsp;</div>
+
+      <h3 class="md-t03">
+        從專業評估開始
+      </h3>
+
+      <p class="md-t05">
+        結合數位科技與醫師的專業判斷，
+        重視每一次評估與溝通，
+        細緻規劃適合自己的牙齒美學方向。
+      </p>
+
+      <span class="md-test-info"
+        style="margin-top:25px;">
+        T01 + L01 + T03 + T05 + B02 + P01
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+當代美學｜網站視覺樣式測試板 V0.1 END
+========================================== -->
+</body>
+</html>
